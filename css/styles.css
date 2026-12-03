@@ -254,13 +254,18 @@ ul, ol { padding: 0; list-style: none; }
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
+
+/* Tablet (portrait) and small laptops: up to 1020px */
 @media (max-width: 1020px) {
   .skill-grid, .project-grid { grid-template-columns: repeat(2, 1fr); }
   .service-grid { grid-template-columns: repeat(2, 1fr); }
   .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   .stat-list { grid-template-columns: repeat(3, 1fr); }
   .stat-list li { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .section { padding: 88px 0; }
 }
+
+/* Tablet (portrait) and large phones: up to 860px */
 @media (max-width: 860px) {
   .header-cta { display: none; }
   .nav .nav-contact { display: block; }
@@ -273,15 +278,17 @@ ul, ol { padding: 0; list-style: none; }
   .nav.open { opacity: 1; transform: none; visibility: visible; }
   .nav a { padding: 13px 14px; border-radius: 8px; }
   .hero { padding: 40px 0 84px; min-height: 0; }
-  .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
   .portrait { order: -1; width: min(300px, 78%); justify-self: start; margin-left: 14px; }
   .scroll-hint { display: none; }
   .timeline > li { grid-template-columns: 1fr; gap: 6px; }
   .cert-grid { grid-template-columns: 1fr; }
 }
+
+/* Mobile: up to 620px */
 @media (max-width: 620px) {
   .wrap { width: min(1180px, 100% - 32px); }
-  .section { padding: 72px 0; }
+  .section { padding: 64px 0; }
   .skill-grid, .project-grid, .service-grid { grid-template-columns: 1fr; }
   .stat-list { grid-template-columns: 1fr; }
   .stat-list li { flex-direction: row; align-items: center; }
@@ -290,7 +297,29 @@ ul, ol { padding: 0; list-style: none; }
   .form { padding: 22px; }
   .hero-bg .code { display: none; }
   .logo-text { font-size: 1.4rem; }
+  .hero h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); }
+  .portrait { width: min(280px, 86%); margin-left: 0; }
+  .portrait-tag { left: 10px; bottom: 16px; }
+  .cta-row { gap: 10px; }
+  .cta-row .btn { flex: 1 1 auto; }
+  .chips li { font-size: 0.82rem; }
 }
+
+/* Small phones: up to 420px */
+@media (max-width: 420px) {
+  .wrap { width: min(1180px, 100% - 28px); }
+  .section { padding: 52px 0; }
+  .section-head h2 { font-size: clamp(1.7rem, 7vw, 2.2rem); }
+  .hero h1 { font-size: clamp(2.3rem, 12vw, 2.9rem); }
+  .btn { padding: 11px 16px; font-size: 0.92rem; }
+  .cta-row .btn { flex: 1 1 100%; }
+  .stat-list strong { font-size: 1.8rem; }
+  .form { padding: 18px; gap: 14px; }
+  .footer-row { flex-direction: column; gap: 6px; }
+}
+
+/* Desktop (>1020px): default layout defined above */
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
